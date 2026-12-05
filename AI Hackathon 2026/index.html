@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="leftPanel">
+            <div class="Earth">Earth</div>
+        </div>
+
+        <div class="rightPanel">
+            <div id="uploadBox">
+                <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                    <label for="document">
+                        Upload document
+                    </label>
+                    <input type="file" accept=".pdf,.doc,.docx,.txt" id="fileInput" multiple>
+                    <button type="submit">Submit document</button>
+                    <p id="status"></p>
+                </form>
+            </div>
+
+            <div id="aiSummaryBox">
+                <div id="aiSummary"></div>
+            </div>
+
+            <div id="skillGapBox">
+                <div id="skillGap"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
