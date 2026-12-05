@@ -1,0 +1,105 @@
+/* Jobs section: sits below the 100vh container, so it only shows after scrolling */
+#jobsSection {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+}
+
+#jobsSection h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+}
+
+#jobsSection .sectionNote {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+}
+
+.jobsBlock {
+    margin-bottom: 3.5rem;
+}
+
+/* Reveal when the section scrolls into view */
+#jobsSection.reveal {
+    animation: jobsIn 0.4s ease-out;
+}
+
+@keyframes jobsIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Discovery filters */
+#jobFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+#jobFilters input,
+#jobFilters select {
+    padding: 0.6rem 0.9rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font: inherit;
+}
+
+#jobFilters input { flex: 1 1 240px; }
+
+#jobFilters button {
+    padding: 0.6rem 1.25rem;
+    background: var(--accent-strong);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#jobFilters button:hover { background: var(--accent-strong-hover); }
+
+/* Job cards */
+.jobGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.jobCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px rgba(31, 42, 51, 0.06);
+}
+
+.jobCard h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--accent);
+}
+
+.jobCard .company { font-weight: 600; }
+.jobCard .meta    { color: var(--muted); font-size: 0.9rem; }
+
+.jobCard a {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.jobCard a:hover { text-decoration: underline; }
+
+.jobMessage {
+    grid-column: 1 / -1;
+    color: var(--muted);
+}
