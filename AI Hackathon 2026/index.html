@@ -1,39 +1,208 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div class="container">
-        <div class="leftPanel">
-            <div class="Earth">Earth</div>
-        </div>
+:root {
+    --bg: #0b0b10;
+    --panel: #14141c;
+    --panel-raised: #1b1b26;
+    --border: #2a2a3a;
+    --text: #ececf3;
+    --muted: #9a9ab0;
+    --accent: #b794ff;          /* text and highlights */
+    --accent-strong: #7c3aed;   /* button background */
+    --accent-strong-hover: #6d28d9;
+    --radius: 14px;
+}
 
-        <div class="rightPanel">
-            <div id="uploadBox">
-                <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
-                    <label for="document">
-                        Upload document
-                    </label>
-                    <input type="file" accept=".pdf,.doc,.docx,.txt" id="fileInput" multiple>
-                    <button type="submit">Submit document</button>
-                    <p id="status"></p>
-                </form>
-            </div>
+*, *::before, *::after {
+    box-sizing: border-box;
+}
 
-            <div id="aiSummaryBox">
-                <div id="aiSummary"></div>
-            </div>
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
 
-            <div id="skillGapBox">
-                <div id="skillGap"></div>
-            </div>
-        </div>
-    </div>
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+}
 
-    <script type="module" src="script.js"></script>
-</body>
-</html>
+/* Main layout: two equal panels */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    height: 100vh;
+    padding: 1.5rem;
+}
+
+/* Left panel */
+.leftPanel {
+    min-height: 0;
+}
+
+.Earth {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 50% 40%, #221d3d 0%, var(--panel) 70%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* Right panel: stacked boxes that scroll if the content is long */
+.rightPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+    scrollbar-color: var(--border) transparent;
+}
+
+/* Only the three direct boxes get the card look */
+.rightPanel > div {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+}
+
+#uploadBox {
+    flex: none;
+}
+
+#aiSummaryBox,
+#skillGapBox {
+    flex: 1 1 0;
+    min-height: 140px;
+    overflow-y: auto;
+}
+
+/* Box headings, added from CSS so the HTML stays the same */
+#aiSummaryBox::before,
+#skillGapBox::before {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+#aiSummaryBox::before { content: "AI summary"; }
+#skillGapBox::before  { content: "Skill gap"; }
+
+/* Empty-state hints, which disappear when the JS fills the box */
+#aiSummary:empty::before {
+    content: "Upload a document to see its summary here.";
+    color: var(--muted);
+}
+
+#skillGap:empty::before {
+    content: "Your skill gap results will appear here.";
+    color: var(--muted);
+}
+
+/* Upload form */
+#uploadForm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#uploadForm label {
+    flex-basis: 100%;
+    font-weight: 600;
+}
+
+#fileInput {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 0.5rem;
+    background: var(--panel-raised);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+#fileInput::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.45rem 0.9rem;
+    background: var(--border);
+    border: none;
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#uploadForm button {
+    padding: 0.6rem 1.25rem;
+    background: var(--accent-strong);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+#uploadForm button:hover {
+    background: var(--accent-strong-hover);
+}
+
+#status {
+    flex-basis: 100%;
+    min-height: 1.5em;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Summary text written by the JS */
+#aiSummary h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    color: var(--accent);
+}
+
+#aiSummary p {
+    margin: 0 0 1.25rem;
+    max-width: 65ch;
+}
+
+/* Keyboard focus is visible */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Phones and small windows: stack the panels */
+@media (max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .Earth {
+        min-height: 40vh;
+    }
+
+    .rightPanel {
+        overflow: visible;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
